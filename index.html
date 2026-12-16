@@ -181,6 +181,10 @@
             gap: clamp(4px, 1.2svh, 14px);
         }
 
+        .countdown[hidden] {
+            display: none;
+        }
+
         .time-unit {
             min-width: 0;
             padding: clamp(6px, 1.4svh, 12px) 4px;
@@ -359,8 +363,7 @@
             transform: scale(1.05);
         }
 
-        .arrived {
-            grid-column: 1 / -1;
+        .arrived:not(:empty) {
             padding: 14px;
             text-align: center;
             font-family: Georgia, "Times New Roman", serif;
@@ -1590,14 +1593,15 @@
             </div>
 
             <div class="countdown-card">
-                <p class="countdown-title">Falta para volver a encontrarnos</p>
-                <div class="countdown" id="countdown" aria-live="polite">
+                <p class="countdown-title" id="countdown-title">Falta para volver a encontrarnos</p>
+                <div class="countdown" id="countdown" role="timer" aria-labelledby="countdown-title">
                     <div class="time-unit"><span class="value" id="days">000</span><span class="label">días</span></div>
                     <div class="time-unit"><span class="value" id="hours">00</span><span class="label">horas</span></div>
                     <div class="time-unit"><span class="value" id="minutes">00</span><span class="label">minutos</span></div>
                     <div class="time-unit"><span class="value" id="seconds">00</span><span class="label">segundos</span></div>
                 </div>
-                <p class="arrival">18 de diciembre de 2026 · 12:50 p. m. · Medellín</p>
+                <p class="arrived" id="arrival-status" role="status"></p>
+                <p class="arrival"><time id="arrival-date" datetime="2026-12-18T12:50:00-05:00">18 de diciembre de 2026 · 12:50 p. m. · Medellín</time></p>
             </div>
         </section>
 
@@ -1653,14 +1657,14 @@
                     <text class="journey-code" x="388" y="158" text-anchor="end">MDE</text>
                 </svg>
 
-                <div class="journey-stats" aria-live="polite">
+                <div class="journey-stats">
                     <div class="journey-stat">
                         <strong id="journey-percent">0%</strong>
                         <span>del camino</span>
                     </div>
                     <div class="journey-divider" aria-hidden="true"></div>
                     <div class="journey-stat">
-                        <strong id="journey-days">151</strong>
+                        <strong id="journey-days">—</strong>
                         <span>días por volar</span>
                     </div>
                 </div>
@@ -1801,19 +1805,30 @@
     </aside>
 
     <script>
-        const targetDate = new Date("2026-12-18T12:50:00-05:00").getTime();
+        const SECOND = 1000;
+        const MINUTE = 60 * SECOND;
+        const HOUR = 60 * MINUTE;
+        const DAY = 24 * HOUR;
+        const targetDate = Date.parse(document.getElementById("arrival-date").dateTime);
         const journeyStartDate = new Date("2026-07-20T00:00:00-04:00").getTime();
         const countdown = document.getElementById("countdown");
         const daysElement = document.getElementById("days");
         const hoursElement = document.getElementById("hours");
         const minutesElement = document.getElementById("minutes");
         const secondsElement = document.getElementById("seconds");
-        const journeyPath = document.querySelector(".mobile-route-base");
-        const journeyProgressPath = document.getElementById("journey-progress-path");
-        const journeyPlane = document.getElementById("journey-plane");
-        const desktopJourneyPath = document.querySelector(".desktop-route-base");
-        const desktopJourneyProgressPath = document.getElementById("desktop-journey-progress-path");
-        const desktopJourneyPlane = document.getElementById("desktop-journey-plane");
+        const desktopJourneyLayout = window.matchMedia("(min-width: 901px)");
+        const journeyRoutes = {
+            mobile: {
+                path: document.querySelector(".mobile-route-base"),
+                progressPath: document.getElementById("journey-progress-path"),
+                plane: document.getElementById("journey-plane")
+            },
+            desktop: {
+                path: document.querySelector(".desktop-route-base"),
+                progressPath: document.getElementById("desktop-journey-progress-path"),
+                plane: document.getElementById("desktop-journey-plane")
+            }
+        };
         const journeyPercent = document.getElementById("journey-percent");
         const journeyDays = document.getElementById("journey-days");
         const puertoRicoLocalTime = document.getElementById("puerto-rico-local-time");
@@ -1854,8 +1869,6 @@
             }
         };
 
-        let countdownTimer;
-
         function updateLocalClocks() {
             const now = new Date();
 
@@ -1879,50 +1892,45 @@
         function updateJourney() {
             const now = Date.now();
             const totalJourney = targetDate - journeyStartDate;
-            const elapsedJourney = now - journeyStartDate;
-            const progress = Math.min(1, Math.max(0, elapsedJourney / totalJourney));
+            const progress = Math.min(1, Math.max(0, (now - journeyStartDate) / totalJourney));
             const progressValue = progress < 0.1
                 ? (progress * 100).toFixed(1)
-                : String(Math.round(progress * 100));
-            const remainingDays = Math.max(0, Math.floor((targetDate - now) / (1000 * 60 * 60 * 24)));
+                : String(progress === 1 ? 100 : Math.min(99, Math.round(progress * 100)));
 
-            function positionPlane(path, progressPath, plane) {
-                const routeLength = path.getTotalLength();
-                const travelledLength = routeLength * progress;
-                const planePoint = path.getPointAtLength(travelledLength);
-                const nextPoint = path.getPointAtLength(Math.min(routeLength, travelledLength + 1));
-                const planeAngle = Math.atan2(nextPoint.y - planePoint.y, nextPoint.x - planePoint.x) * 180 / Math.PI;
-
-                progressPath.style.strokeDasharray = `${routeLength} ${routeLength}`;
-                progressPath.style.strokeDashoffset = String(routeLength - travelledLength);
-                // The airplane emoji is drawn pointing about 45° upward by default.
-                plane.setAttribute("transform", `translate(${planePoint.x} ${planePoint.y}) rotate(${planeAngle + 45})`);
+            const route = desktopJourneyLayout.matches ? journeyRoutes.desktop : journeyRoutes.mobile;
+            if (route.length === undefined) {
+                route.length = route.path.getTotalLength();
+                route.progressPath.style.strokeDasharray = `${route.length} ${route.length}`;
             }
 
-            positionPlane(journeyPath, journeyProgressPath, journeyPlane);
-            positionPlane(desktopJourneyPath, desktopJourneyProgressPath, desktopJourneyPlane);
+            const travelled = route.length * progress;
+            const point = route.path.getPointAtLength(travelled);
+            const previous = route.path.getPointAtLength(Math.max(0, travelled - 1));
+            const next = route.path.getPointAtLength(Math.min(route.length, travelled + 1));
+            const angle = Math.atan2(next.y - previous.y, next.x - previous.x) * 180 / Math.PI;
+            route.progressPath.style.strokeDashoffset = String(route.length - travelled);
+            // The airplane emoji points about 45° upward by default.
+            route.plane.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle + 45})`);
             journeyPercent.textContent = `${progressValue}%`;
-            journeyDays.textContent = String(remainingDays);
+            journeyDays.textContent = String(Math.max(0, Math.floor((targetDate - now) / DAY)));
         }
 
         function updateCountdown() {
-            updateJourney();
             const distance = targetDate - Date.now();
-
             if (distance <= 0) {
                 clearInterval(countdownTimer);
-                countdown.innerHTML = '<p class="arrived">Al fin juntos ❤️</p>';
+                document.getElementById("countdown-title").hidden = true;
+                countdown.hidden = true;
+                document.getElementById("arrival-status").textContent = "Al fin juntos ❤️";
+                updateJourney();
                 return;
             }
 
-            const day = 1000 * 60 * 60 * 24;
-            const hour = 1000 * 60 * 60;
-            const minute = 1000 * 60;
-
-            const days = Math.floor(distance / day);
-            const hours = Math.floor((distance % day) / hour);
-            const minutes = Math.floor((distance % hour) / minute);
-            const seconds = Math.floor((distance % minute) / 1000);
+            const remaining = Math.ceil(distance / SECOND) * SECOND;
+            const days = Math.floor(remaining / DAY);
+            const hours = Math.floor((remaining % DAY) / HOUR);
+            const minutes = Math.floor((remaining % HOUR) / MINUTE);
+            const seconds = Math.floor((remaining % MINUTE) / SECOND);
 
             daysElement.textContent = String(days).padStart(3, "0");
             hoursElement.textContent = String(hours).padStart(2, "0");
@@ -1930,10 +1938,13 @@
             secondsElement.textContent = String(seconds).padStart(2, "0");
         }
 
+        const countdownTimer = setInterval(updateCountdown, SECOND);
         updateCountdown();
-        countdownTimer = setInterval(updateCountdown, 1000);
+        updateJourney();
         updateLocalClocks();
-        setInterval(updateLocalClocks, 30000);
+        setInterval(updateJourney, MINUTE);
+        setInterval(updateLocalClocks, 30 * SECOND);
+        desktopJourneyLayout.addEventListener?.("change", updateJourney);
 
         const playlist = [
             {
