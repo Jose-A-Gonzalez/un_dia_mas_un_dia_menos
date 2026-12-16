@@ -729,7 +729,7 @@ button:focus-visible {
     border: 1px solid rgba(255, 250, 246, 0.13);
     border-radius: 22px;
     background: rgba(255, 250, 246, 0.055);
-    color: var(--refuge-accent);
+    color: var(--white);
     text-align: center;
     text-decoration: none;
     backdrop-filter: blur(14px);
