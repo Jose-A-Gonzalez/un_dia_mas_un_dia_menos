@@ -1,6 +1,6 @@
 // Cambia este número en cada publicación para renovar los archivos guardados.
 const SHELL_PREFIX = "un-dia-mas-un-dia-menos-shell-";
-const SHELL_CACHE = `${SHELL_PREFIX}v21`;
+const SHELL_CACHE = `${SHELL_PREFIX}v22`;
 const LEGACY_SHELL_CACHES = [
     "romantic-countdown-v19-music-upward-shell",
     "romantic-countdown-v19-music-upward-photos"

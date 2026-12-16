@@ -634,6 +634,7 @@ button:focus-visible {
 }
 
 .refuge-page {
+    --refuge-accent: rgba(114, 217, 154, 0.86);
     position: relative;
     min-height: 100svh;
     padding: max(34px, env(safe-area-inset-top)) 18px max(34px, env(safe-area-inset-bottom));
@@ -691,7 +692,7 @@ button:focus-visible {
 }
 
 .refuge-heading .eyebrow {
-    color: rgba(114, 217, 154, 0.86);
+    color: var(--refuge-accent);
 }
 
 .refuge-heading h2,
@@ -724,14 +725,12 @@ button:focus-visible {
     height: auto;
     padding: 20px 18px;
     display: grid;
-    align-content: center;
-    justify-items: start;
-    gap: 8px;
+    place-items: center;
     border: 1px solid rgba(255, 250, 246, 0.13);
     border-radius: 22px;
     background: rgba(255, 250, 246, 0.055);
-    color: #fffaf6;
-    text-align: left;
+    color: var(--refuge-accent);
+    text-align: center;
     text-decoration: none;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
