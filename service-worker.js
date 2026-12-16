@@ -48,6 +48,12 @@ self.addEventListener("activate", (event) => {
 
 let musicCachingPromise = null;
 
+async function musicIsCached() {
+    const cache = await caches.open(MUSIC_CACHE);
+    const tracks = await Promise.all(MUSIC_FILES.map((url) => cache.match(url)));
+    return tracks.every(Boolean);
+}
+
 function cacheMusic() {
     if (musicCachingPromise) {
         return musicCachingPromise;
@@ -64,12 +70,12 @@ function cacheMusic() {
             }
 
             const response = await fetch(url);
-            if (response.ok) {
+            if (response.status === 200) {
                 await cache.put(url, response);
             }
         }
 
-        return (await cache.keys()).length;
+        return musicIsCached();
     })().finally(() => {
         musicCachingPromise = null;
     });
@@ -79,7 +85,7 @@ function cacheMusic() {
 
 function parseRange(rangeHeader, totalBytes) {
     const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader || "");
-    if (!match) {
+    if (!match || (!match[1] && !match[2])) {
         return null;
     }
 
@@ -114,13 +120,13 @@ async function serveAudio(request) {
         return cached;
     }
 
-    const audioData = await cached.arrayBuffer();
-    const range = parseRange(rangeHeader, audioData.byteLength);
+    const audioData = await cached.blob();
+    const range = parseRange(rangeHeader, audioData.size);
 
     if (!range) {
         return new Response(null, {
             status: 416,
-            headers: { "Content-Range": `bytes */${audioData.byteLength}` }
+            headers: { "Content-Range": `bytes */${audioData.size}` }
         });
     }
 
@@ -129,21 +135,29 @@ async function serveAudio(request) {
         status: 206,
         headers: {
             "Accept-Ranges": "bytes",
-            "Content-Length": String(chunk.byteLength),
-            "Content-Range": `bytes ${range.start}-${range.end}/${audioData.byteLength}`,
+            "Content-Length": String(chunk.size),
+            "Content-Range": `bytes ${range.start}-${range.end}/${audioData.size}`,
             "Content-Type": cached.headers.get("Content-Type") || "audio/mpeg"
         }
     });
 }
 
 self.addEventListener("message", (event) => {
-    if (event.data?.type === "CACHE_MUSIC") {
-        event.waitUntil(
-            cacheMusic().then((count) => {
-                event.ports[0]?.postMessage({ ready: count === MUSIC_FILES.length, count });
-            })
-        );
+    const port = event.ports[0];
+    if (!port) {
+        return;
     }
+
+    const type = event.data?.type;
+    if (type !== "CACHE_MUSIC" && type !== "CHECK_MUSIC") {
+        return;
+    }
+
+    const operation = type === "CACHE_MUSIC" ? cacheMusic() : musicIsCached();
+    event.waitUntil(operation.then(
+        (ready) => port.postMessage({ ready }),
+        () => port.postMessage({ ready: false })
+    ));
 });
 
 async function fromShellCache(url) {

@@ -244,6 +244,42 @@
             display: none;
         }
 
+        .music-download {
+            grid-column: 2;
+            justify-self: end;
+            text-align: right;
+        }
+
+        .music-player.is-compact + .music-download,
+        .music-download[hidden] {
+            display: none;
+        }
+
+        .music-download-button {
+            width: auto;
+            height: auto;
+            min-height: 32px;
+            padding: 4px 10px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: #171927;
+            font-size: 0.75rem;
+        }
+
+        .music-download-button[hidden] {
+            display: none;
+        }
+
+        .music-download-button:disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .music-download-status {
+            color: var(--soft-white);
+            font-size: 0.75rem;
+        }
+
         .track {
             min-width: min(126px, 15svh);
         }
@@ -1547,6 +1583,10 @@
                         <button id="next-btn" type="button" aria-label="Canción siguiente">⏭</button>
                     </div>
                 </div>
+                <div class="music-download" id="music-download" hidden>
+                    <button class="music-download-button" id="music-download-btn" type="button">Guardar música sin conexión</button>
+                    <p class="music-download-status" id="music-download-status" role="status"></p>
+                </div>
             </div>
 
             <div class="countdown-card">
@@ -1745,7 +1785,7 @@
         </div>
     </section>
 
-    <audio id="player" preload="metadata" autoplay></audio>
+    <audio id="player" preload="none"></audio>
 
     <button class="app-notice" id="install-app-btn" type="button" aria-label="Instalar esta aplicación" hidden>
         <span class="notice-heart" aria-hidden="true">
@@ -1931,25 +1971,22 @@
 
         function loadTrack(index) {
             currentTrack = index;
-            player.src = playlist[index].src;
             nowPlaying.textContent = playlist[index].title;
         }
 
         async function playCurrentTrack() {
-            try {
-                await player.play();
-            } catch (error) {
-                syncPlayerState();
-                nowPlaying.textContent = "Toca reproducir para escuchar";
+            const trackUrl = new URL(playlist[currentTrack].src, document.baseURI).href;
+            if (player.src !== trackUrl) {
+                player.src = trackUrl;
             }
-        }
 
-        async function tryAutoplay() {
             try {
                 await player.play();
             } catch (error) {
-                collapsePlayer();
-                syncPlayerState();
+                if (error.name !== "AbortError") {
+                    syncPlayerState();
+                    nowPlaying.textContent = "Toca reproducir para escuchar";
+                }
             }
         }
 
@@ -1987,7 +2024,6 @@
 
         loadTrack(0);
         syncPlayerState();
-        tryAutoplay();
 
         const installNotice = document.getElementById("install-app-btn");
         const updateNotice = document.getElementById("update-notice");
@@ -2465,28 +2501,63 @@
         }
 
         if ("serviceWorker" in navigator) {
+            const download = document.getElementById("music-download");
+            const downloadButton = document.getElementById("music-download-btn");
+            const downloadStatus = document.getElementById("music-download-status");
+
+            function musicCacheRequest(worker, type) {
+                return new Promise((resolve) => {
+                    const channel = new MessageChannel();
+                    const timeout = window.setTimeout(() => finish(false),
+                        type === "CACHE_MUSIC" ? 120000 : 4000);
+
+                    function finish(ready) {
+                        window.clearTimeout(timeout);
+                        channel.port1.close();
+                        resolve(ready);
+                    }
+
+                    channel.port1.onmessage = (event) => finish(event.data?.ready === true);
+                    try {
+                        worker.postMessage({ type }, [channel.port2]);
+                    } catch {
+                        finish(false);
+                    }
+                });
+            }
+
             window.addEventListener("load", async () => {
                 try {
                     const registration = await navigator.serviceWorker.register("./service-worker.js", {
                         updateViaCache: "none"
                     });
-
                     const readyRegistration = await navigator.serviceWorker.ready;
-                    readyRegistration.active?.postMessage({ type: "CACHE_MUSIC" });
+
+                    downloadButton.addEventListener("click", async () => {
+                        downloadButton.disabled = true;
+                        downloadStatus.textContent = "Guardando canciones…";
+                        const worker = registration.active ?? readyRegistration.active;
+                        const ready = await musicCacheRequest(worker, "CACHE_MUSIC");
+                        downloadButton.hidden = ready;
+                        downloadButton.disabled = ready;
+                        downloadStatus.textContent = ready
+                            ? "Música disponible sin conexión."
+                            : "No se pudo guardar la música. Puedes intentarlo de nuevo.";
+                    });
+
+                    const saved = await musicCacheRequest(readyRegistration.active, "CHECK_MUSIC");
+                    downloadButton.hidden = saved;
+                    downloadStatus.textContent = saved ? "Música disponible sin conexión." : "";
+                    download.hidden = false;
 
                     document.addEventListener("visibilitychange", () => {
                         if (document.visibilityState === "visible") {
-                            registration.update();
+                            registration.update().catch(() => {});
                         }
                     });
                 } catch (error) {
                     console.warn("No se pudo activar el modo aplicación.", error);
                 }
-            });
-
-            navigator.serviceWorker.addEventListener("controllerchange", async () => {
-                const registration = await navigator.serviceWorker.ready;
-                registration.active?.postMessage({ type: "CACHE_MUSIC" });
             });
         }
 
