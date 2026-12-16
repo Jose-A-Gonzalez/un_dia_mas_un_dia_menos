@@ -55,7 +55,7 @@
                     </div>
                 </div>
                 <div class="music-download" id="music-download" hidden>
-                    <button class="music-download-button" id="music-download-btn" type="button">Guardar música sin conexión</button>
+                    <button class="music-download-button" id="music-download-btn" type="button">Guardar canciones</button>
                     <p class="music-download-status" id="music-download-status" role="status"></p>
                 </div>
             </div>
@@ -93,7 +93,7 @@
                         <img class="country-silhouette country-silhouette-puerto-rico" src="assets/puerto-rico-silhouette.png" alt="">
                         <span class="desktop-country-name">Puerto Rico</span>
                         <time class="desktop-country-time" id="puerto-rico-local-time">--:--</time>
-                        <time class="desktop-country-meta" id="puerto-rico-local-date">SJU · FECHA LOCAL</time>
+                        <time class="desktop-country-meta" id="puerto-rico-local-date">—</time>
                     </div>
 
                     <svg class="desktop-flight-map" viewBox="0 0 1200 340" aria-hidden="true">
@@ -106,7 +106,7 @@
                         <img class="country-silhouette" src="assets/colombia-silhouette.png" alt="">
                         <span class="desktop-country-name">Colombia</span>
                         <time class="desktop-country-time" id="colombia-local-time">--:--</time>
-                        <time class="desktop-country-meta" id="colombia-local-date">MDE · FECHA LOCAL</time>
+                        <time class="desktop-country-meta" id="colombia-local-date">—</time>
                     </div>
                 </div>
 
@@ -120,9 +120,7 @@
                     <text id="journey-plane" x="0" y="0" aria-hidden="true">✈️</text>
 
                     <text class="journey-place" x="12" y="140" text-anchor="start">Puerto Rico</text>
-                    <text class="journey-code" x="12" y="158" text-anchor="start">SJU</text>
                     <text class="journey-place" x="388" y="140" text-anchor="end">Colombia</text>
-                    <text class="journey-code" x="388" y="158" text-anchor="end">MDE</text>
                 </svg>
 
                 <div class="journey-stats">
@@ -157,35 +155,28 @@
                 <div class="emotion-grid" aria-label="Estados del corazón">
                     <a class="emotion-card" href="#refugio/triste">
                         <span class="emotion-name">Triste</span>
-                        <span class="emotion-status">Lectura disponible</span>
                     </a>
                     <a class="emotion-card" href="#refugio/ansioso">
                         <span class="emotion-name">Ansioso o con miedo</span>
-                        <span class="emotion-status">Lectura disponible</span>
                     </a>
                     <a class="emotion-card" href="#refugio/molesto">
                         <span class="emotion-name">Molesto</span>
-                        <span class="emotion-status">Lectura disponible</span>
                     </a>
                     <a class="emotion-card" href="#refugio/confundido">
                         <span class="emotion-name">Confundido</span>
-                        <span class="emotion-status">Lectura disponible</span>
                     </a>
                     <a class="emotion-card" href="#refugio/solo">
                         <span class="emotion-name">Solo</span>
-                        <span class="emotion-status">Lectura disponible</span>
                     </a>
                     <a class="emotion-card" href="#refugio/agradecido">
                         <span class="emotion-name">Agradecido</span>
-                        <span class="emotion-status">Lectura disponible</span>
                     </a>
                     <a class="emotion-card" href="#refugio/conflicto">
                         <span class="emotion-name">Tenemos un conflicto</span>
-                        <span class="emotion-status">Lectura disponible</span>
                     </a>
                 </div>
 
-                <p class="refuge-purpose">Estas guías no sustituyen la lectura de la Escritura, la oración, la iglesia local ni el consejo pastoral. Son un punto de partida para llevar lo que sentimos delante de Dios y examinarlo a la luz de Su Palabra.</p>
+                <p class="refuge-purpose">Estas guías te invitan a llevar lo que sientes delante de Dios. Lee primero el pasaje bíblico en su contexto y usa la reflexión y los recursos para acompañar la oración y el consejo pastoral.</p>
             </div>
 
             <article class="refuge-view refuge-resource" id="refuge-resource" aria-labelledby="refuge-resource-title" hidden>
@@ -197,7 +188,6 @@
                 <div class="resource-layout">
                     <aside class="resource-summary">
                         <header class="refuge-resource-heading">
-                            <p class="eyebrow">Cuando te sientes</p>
                             <h2 id="refuge-resource-title" tabindex="-1"></h2>
                         </header>
 
@@ -206,7 +196,7 @@
                         <div class="scripture-focus">
                             <span class="scripture-label">Pasaje principal</span>
                             <strong id="resource-passage"></strong>
-                            <a class="scripture-link" id="resource-scripture-link" href="#" target="_blank" rel="noopener noreferrer">Leer el pasaje completo en LBLA ↗</a>
+                            <a class="scripture-link" id="resource-scripture-link" href="#" target="_blank" rel="noopener noreferrer">Leer el pasaje completo ↗</a>
                         </div>
                     </aside>
 
@@ -243,14 +233,9 @@
 
                         <section class="reading-section" aria-labelledby="deeper-resources-title-dynamic">
                             <h3 id="deeper-resources-title-dynamic">Para profundizar</h3>
-                            <p class="deeper-resources-intro">Estos recursos son apoyos secundarios. Úsalos después de leer el pasaje principal y evalúa todo a la luz de la Escritura.</p>
 
                             <div class="deeper-resources-grid" id="resource-deeper-list"></div>
-
-                            <p class="external-resources-note">Los enlaces externos no están disponibles sin conexión. Su inclusión no significa que cada afirmación de esos recursos tenga la misma autoridad que la Biblia.</p>
                         </section>
-
-                        <p class="resource-note">La reflexión y la oración son ayudas pastorales derivadas del pasaje. La Escritura sigue siendo la autoridad y debe leerse completa en su contexto.</p>
                     </div>
                 </div>
             </article>

@@ -31,7 +31,6 @@ const colombiaLocalDate = document.getElementById("colombia-local-date");
 
 const localClockFormats = {
     puertoRico: {
-        code: "SJU",
         time: new Intl.DateTimeFormat("es-PR", {
             timeZone: "America/Puerto_Rico",
             hour: "numeric",
@@ -46,7 +45,6 @@ const localClockFormats = {
         })
     },
     colombia: {
-        code: "MDE",
         time: new Intl.DateTimeFormat("es-CO", {
             timeZone: "America/Bogota",
             hour: "numeric",
@@ -73,7 +71,7 @@ function updateLocalClocks() {
         );
 
         timeElement.textContent = format.time.format(now);
-        dateElement.textContent = `${format.code} · ${dateParts.day} ${dateParts.month} ${dateParts.year}`;
+        dateElement.textContent = `${dateParts.day} ${dateParts.month} ${dateParts.year}`;
         timeElement.dateTime = now.toISOString();
         dateElement.dateTime = now.toISOString();
     }
@@ -295,8 +293,30 @@ const resourceSteps = document.getElementById("resource-steps");
 const resourceCautionSection = document.getElementById("resource-caution-section");
 const resourceCaution = document.getElementById("resource-caution");
 const resourceDeeperList = document.getElementById("resource-deeper-list");
+const offlineLinkStatus = document.createElement("p");
+offlineLinkStatus.className = "offline-link-status";
+offlineLinkStatus.setAttribute("role", "status");
+
+refugeResource.addEventListener("click", (event) => {
+    const link = event.target.closest(".scripture-link, .deeper-resource-link");
+    if (!link) {
+        return;
+    }
+
+    if (navigator.onLine) {
+        offlineLinkStatus.remove();
+        return;
+    }
+
+    event.preventDefault();
+    offlineLinkStatus.textContent = "";
+    link.after(offlineLinkStatus);
+    offlineLinkStatus.textContent = "Conéctate a internet para abrir este enlace.";
+});
+window.addEventListener("online", () => offlineLinkStatus.remove());
 
 function renderRefugeGuide(guide) {
+    offlineLinkStatus.remove();
     refugeResourceTitle.textContent = guide.title;
     resourceRecognition.textContent = guide.recognition;
     resourcePassage.textContent = guide.passage;
@@ -425,20 +445,16 @@ if ("serviceWorker" in navigator) {
 
             downloadButton.addEventListener("click", async () => {
                 downloadButton.disabled = true;
-                downloadStatus.textContent = "Guardando canciones…";
+                downloadStatus.textContent = "Guardando…";
                 const worker = registration.active ?? readyRegistration.active;
                 const ready = await musicCacheRequest(worker, "CACHE_MUSIC");
-                downloadButton.hidden = ready;
-                downloadButton.disabled = ready;
-                downloadStatus.textContent = ready
-                    ? "Música disponible sin conexión."
-                    : "No se pudo guardar la música. Puedes intentarlo de nuevo.";
+                download.hidden = ready;
+                downloadButton.disabled = false;
+                downloadStatus.textContent = ready ? "" : "No se pudieron guardar. Inténtalo de nuevo.";
             });
 
             const saved = await musicCacheRequest(readyRegistration.active, "CHECK_MUSIC");
-            downloadButton.hidden = saved;
-            downloadStatus.textContent = saved ? "Música disponible sin conexión." : "";
-            download.hidden = false;
+            download.hidden = saved;
 
             document.addEventListener("visibilitychange", () => {
                 if (document.visibilityState === "visible") {

@@ -16,7 +16,7 @@ const refugeGuides = {
         ],
         resources: [
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "¿Está bien que los cristianos lamenten?",
                 source: "Keith A. Evans · Ministerios Ligonier",
                 url: "https://es.ligonier.org/articulos/esta-bien-que-los-cristianos-lamenten/",
@@ -24,7 +24,7 @@ const refugeGuides = {
                 description: "Explica por qué el creyente puede reconocer el dolor con honestidad, lamentarse con esperanza y acompañar sin apresurar el duelo de otros."
             },
             {
-                kind: "Devocional · Español · Requiere internet",
+                kind: "Devocional",
                 title: "3 razones para tener esperanza ante el dolor y la preocupación",
                 source: "Alistair Begg · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/esperanza-dolor-preocupacion/",
@@ -32,7 +32,7 @@ const refugeGuides = {
                 description: "Muestra que la Escritura reconoce el dolor real y que la esperanza cristiana puede coexistir con lágrimas y pérdida."
             },
             {
-                kind: "Sermón en audio · Español · Requiere internet",
+                kind: "Sermón en audio",
                 title: "Tu sufrimiento y el carácter de Dios",
                 source: "Miguel Núñez · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/podcasts/un-sermon-para-tu-semana-podcast/tu-sufrimiento-y-el-caracter-de-dios/",
@@ -58,7 +58,7 @@ const refugeGuides = {
         ],
         resources: [
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "Cómo vivir fielmente con ansiedad",
                 source: "Aaron L. Garriott · Ministerios Ligonier",
                 url: "https://es.ligonier.org/articulos/como-vivir-fielmente-con-ansiedad/",
@@ -66,7 +66,7 @@ const refugeGuides = {
                 description: "Reconoce que la ansiedad puede involucrar aspectos físicos y espirituales, y propone una respuesta centrada en la providencia, la verdad y la perseverancia."
             },
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "La ansiedad y el evangelio",
                 source: "Brittany Kauflin · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/la-ansiedad-y-el-evangelio/",
@@ -74,7 +74,7 @@ const refugeGuides = {
                 description: "Ayuda a examinar el deseo de control y dirige la ansiedad hacia el cuidado de Dios mostrado en el evangelio."
             },
             {
-                kind: "Programa en audio · Español · Requiere internet",
+                kind: "Programa en audio",
                 title: "Cómo lidiar con la ansiedad",
                 source: "R.C. Sproul · Renovando Tu Mente",
                 url: "https://es.ligonier.org/rtm/como-lidiar-con-la-ansiedad/",
@@ -100,7 +100,7 @@ const refugeGuides = {
         ],
         resources: [
             {
-                kind: "Programa en audio · Español · Requiere internet",
+                kind: "Programa en audio",
                 title: "Cómo lidiar con la ira",
                 source: "R.C. Sproul · Renovando Tu Mente",
                 url: "https://es.ligonier.org/videos/como-enfrentar-problemas-dificiles/como-lidiar-con-la-ira/",
@@ -108,7 +108,7 @@ const refugeGuides = {
                 description: "Examina la diferencia entre el enojo y el pecado, y el peligro de perder el dominio propio."
             },
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "¿Qué significa ‘Enójense, pero no pequen’ en la Biblia?",
                 source: "Nimrod López Noj · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/enojo-ira-pecado-biblia/",
@@ -116,7 +116,7 @@ const refugeGuides = {
                 description: "Lee Efesios 4:26 dentro del evangelio y explica por qué el enojo debe quedar gobernado por amor, sabiduría y gracia."
             },
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "Las raíces de la ira pecaminosa",
                 source: "Jeremy Pierre · Ministerios Ligonier",
                 url: "https://es.ligonier.org/articulos/las-raices-de-la-ira-pecaminosa/",
@@ -142,7 +142,7 @@ const refugeGuides = {
         ],
         resources: [
             {
-                kind: "Programa en audio · Español · Requiere internet",
+                kind: "Programa en audio",
                 title: "Cómo conocer la voluntad de Dios",
                 source: "R.C. Sproul · Renovando Tu Mente",
                 url: "https://es.ligonier.org/videos/como-enfrentar-problemas-dificiles/como-conocer-la-voluntad-de-dios/",
@@ -150,7 +150,7 @@ const refugeGuides = {
                 description: "Distingue la voluntad revelada de Dios de Su voluntad secreta y corrige la expectativa de conocer por adelantado todo el futuro."
             },
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "Dios quiere que conozcamos Su sabiduría",
                 source: "Kevin DeYoung · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/dios-quiere-conozcamos-sabiduria-vida-piadosa/",
@@ -158,7 +158,7 @@ const refugeGuides = {
                 description: "Explica que Dios forma personas sabias mediante Su Palabra en vez de exigir que adivinen el futuro."
             },
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "El sentimiento de paz no es suficiente para tomar decisiones",
                 source: "Patricia Namnún · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/sentimiento-de-paz-no-es-suficiente/",
@@ -184,7 +184,7 @@ const refugeGuides = {
         ],
         resources: [
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "La epidemia de la soledad",
                 source: "Thomas Brewer · Ministerios Ligonier",
                 url: "https://es.ligonier.org/articulos/la-epidemia-de-la-soledad/",
@@ -192,7 +192,7 @@ const refugeGuides = {
                 description: "Une la promesa de la presencia de Dios con el llamado práctico a recibir, acompañar y servir a personas solitarias."
             },
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "La soledad del aislamiento",
                 source: "Betty-Anne Van Rees · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/la-soledad-del-aislamiento/",
@@ -200,7 +200,7 @@ const refugeGuides = {
                 description: "Reconoce el dolor legítimo de estar solo y lo sitúa bajo el cuidado providencial y consolador de Dios."
             },
             {
-                kind: "Artículo y audio · Español · Requiere internet",
+                kind: "Artículo y audio",
                 title: "El costo de ser un cristiano solitario",
                 source: "John Piper · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/costo-cristiano-solitario/",
@@ -226,7 +226,7 @@ const refugeGuides = {
         ],
         resources: [
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "La gratitud verdadera",
                 source: "David P. Murray · Ministerios Ligonier",
                 url: "https://es.ligonier.org/articulos/gratitud-verdadera/",
@@ -234,7 +234,7 @@ const refugeGuides = {
                 description: "Distingue la gratitud bíblica del pensamiento positivo que ignora el dolor y muestra cómo agradecer con verdad en circunstancias difíciles."
             },
             {
-                kind: "Artículo práctico · Español · Requiere internet",
+                kind: "Artículo práctico",
                 title: "6 principios para cultivar la gratitud",
                 source: "Patricia Namnún · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/principios-cultivar-gratitud/",
@@ -242,7 +242,7 @@ const refugeGuides = {
                 description: "Propone prácticas para pedir un corazón agradecido, confesar el orgullo y recordar intencionalmente la gracia recibida."
             },
             {
-                kind: "Devocional · Español · Requiere internet",
+                kind: "Devocional",
                 title: "Gratitud",
                 source: "Juan Gómez · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/gratitud-devocional/",
@@ -269,7 +269,7 @@ const refugeGuides = {
         caution: "Buscar la paz no significa tolerar intimidación, amenazas, control, violencia o abuso. En una situación insegura, no enfrentes a la persona a solas ni uses esta guía como sustituto de ayuda. Busca protección y consejo de personas confiables, pastores responsables y, cuando corresponda, autoridades competentes.",
         resources: [
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "Cómo resolver bíblicamente los conflictos",
                 source: "Dan Dodds · Ministerios Ligonier",
                 url: "https://es.ligonier.org/articulos/como-resolver-biblicamente-los-conflictos/",
@@ -277,7 +277,7 @@ const refugeGuides = {
                 description: "Presenta principios de paz, autoexamen, confrontación amorosa y ayuda de la iglesia, con una advertencia para situaciones en las que confrontar no sería sabio."
             },
             {
-                kind: "Artículo · Español · Requiere internet",
+                kind: "Artículo",
                 title: "Conflicto y paz",
                 source: "Burk Parsons · Ministerios Ligonier",
                 url: "https://es.ligonier.org/articulos/conflicto-y-paz/",
@@ -285,7 +285,7 @@ const refugeGuides = {
                 description: "Explica que la paz auténtica requiere verdad, gracia, humildad, arrepentimiento y perdón, no una reconciliación superficial."
             },
             {
-                kind: "Guía de oración · Español · Requiere internet",
+                kind: "Guía de oración",
                 title: "5 oraciones para cuando ocurre un conflicto",
                 source: "Gavin Ortlund · Coalición por el Evangelio",
                 url: "https://www.coalicionporelevangelio.org/articulo/5-oraciones-para-cuando-ocurre-un-conflicto/",
