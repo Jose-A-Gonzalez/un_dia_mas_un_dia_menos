@@ -15,13 +15,12 @@ const MUSIC_FILES = [
 ];
 const APP_SHELL = [
     INDEX_URL.href,
-    "./manifest.webmanifest?v=19-music-upward",
+    "./manifest.webmanifest",
     "./assets/photo.jpg",
     "./assets/puerto-rico-silhouette.png",
     "./assets/colombia-silhouette.png",
     "./icons/app-icon-192.png",
     "./icons/app-icon-512.png",
-    "./icons/app-icon-maskable-512.png",
     "./icons/apple-touch-icon.png"
 ].map((path) => new URL(path, HOME_URL).href);
 
