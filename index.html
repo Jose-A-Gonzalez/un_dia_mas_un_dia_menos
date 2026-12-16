@@ -307,6 +307,12 @@
             white-space: nowrap;
         }
 
+        .music-playback-status {
+            display: block;
+            color: var(--soft-white);
+            font-size: 0.7rem;
+        }
+
         .music-buttons {
             display: flex;
             gap: 5px;
@@ -1527,11 +1533,12 @@
             <div class="countdown-controls">
                 <a class="refuge-link countdown-refuge-link" href="#refugio">Refugio en la Palabra <span aria-hidden="true">↓</span></a>
 
-                <div class="music-player is-compact" aria-label="Reproductor de nuestra música" aria-expanded="false">
+                <div class="music-player is-compact" role="group" aria-label="Reproductor de nuestra música">
                     <button class="collapse-player-btn" id="collapse-player-btn" type="button" aria-label="Ocultar nombre de la canción">−</button>
                     <div class="track">
                         <span class="track-kicker">Nuestra canción</span>
                         <span id="now-playing">Coincidir</span>
+                        <span class="music-playback-status" id="music-playback-status" role="status"></span>
                     </div>
                     <div class="music-buttons">
                         <button id="prev-btn" type="button" aria-label="Canción anterior">⏮</button>
@@ -1910,15 +1917,15 @@
         const playBtn = document.getElementById("play-btn");
         const collapsePlayerBtn = document.getElementById("collapse-player-btn");
         const nowPlaying = document.getElementById("now-playing");
+        const playbackStatus = document.getElementById("music-playback-status");
 
         function expandPlayer() {
             musicPlayer.classList.remove("is-compact");
-            musicPlayer.setAttribute("aria-expanded", "true");
         }
 
         function collapsePlayer() {
             musicPlayer.classList.add("is-compact");
-            musicPlayer.setAttribute("aria-expanded", "false");
+            playBtn.focus({ preventScroll: true });
         }
 
         function syncPlayerState() {
@@ -1930,9 +1937,11 @@
         function loadTrack(index) {
             currentTrack = index;
             nowPlaying.textContent = playlist[index].title;
+            playbackStatus.textContent = "";
         }
 
         async function playCurrentTrack() {
+            playbackStatus.textContent = "";
             const trackUrl = new URL(playlist[currentTrack].src, document.baseURI).href;
             if (player.src !== trackUrl) {
                 player.src = trackUrl;
@@ -1941,9 +1950,9 @@
             try {
                 await player.play();
             } catch (error) {
-                if (error.name !== "AbortError") {
+                if (error.name !== "AbortError" && player.src === trackUrl) {
                     syncPlayerState();
-                    nowPlaying.textContent = "Toca reproducir para escuchar";
+                    playbackStatus.textContent = "No se pudo reproducir.";
                 }
             }
         }
@@ -1952,8 +1961,8 @@
             if (revealPlayer) {
                 expandPlayer();
             }
-            currentTrack = (currentTrack + direction + playlist.length) % playlist.length;
-            loadTrack(currentTrack);
+            const nextTrack = (currentTrack + direction + playlist.length) % playlist.length;
+            loadTrack(nextTrack);
             playCurrentTrack();
         }
 
@@ -1977,7 +1986,7 @@
         player.addEventListener("ended", () => changeTrack(1, false));
         player.addEventListener("error", () => {
             syncPlayerState();
-            nowPlaying.textContent = "No se pudo cargar la canción";
+            playbackStatus.textContent = "No se pudo reproducir.";
         });
 
         loadTrack(0);
@@ -2397,25 +2406,32 @@
             }));
         }
 
+        let activeGuideKey = null;
+
         function syncRefugeRoute({ moveFocus = false } = {}) {
-            const routeMatch = window.location.hash.match(/^#refugio\/([a-z]+)$/);
-            const guide = routeMatch ? refugeGuides[routeMatch[1]] : null;
-            const showingResource = Boolean(guide);
+            const hash = window.location.hash;
+            const key = hash.match(/^#refugio\/([a-z]+)$/)?.[1];
+            const previousKey = activeGuideKey;
+            activeGuideKey = Object.prototype.hasOwnProperty.call(refugeGuides, key) ? key : null;
+            const showingResource = activeGuideKey !== null;
 
             refugeHome.hidden = showingResource;
             refugeResource.hidden = !showingResource;
+            refugeSection.setAttribute("aria-labelledby", showingResource ? refugeResourceTitle.id : "refuge-title");
 
             if (showingResource) {
-                renderRefugeGuide(guide);
+                renderRefugeGuide(refugeGuides[activeGuideKey]);
                 player.pause();
                 refugeSection.scrollIntoView({
-                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
                     block: "start"
                 });
 
                 if (moveFocus) {
-                    window.setTimeout(() => refugeResourceTitle.focus({ preventScroll: true }), 260);
+                    refugeResourceTitle.focus({ preventScroll: true });
                 }
+            } else if (moveFocus && previousKey && hash === "#refugio") {
+                refugeHome.querySelector(`a[href="#refugio/${previousKey}"]`)?.focus({ preventScroll: true });
             }
         }
 
