@@ -15,6 +15,9 @@ const MUSIC_FILES = [
 ];
 const APP_SHELL = [
     INDEX_URL.href,
+    "./styles.css",
+    "./refuge-guides.js",
+    "./app.js",
     "./manifest.webmanifest",
     "./assets/photo.jpg",
     "./assets/puerto-rico-silhouette.png",
